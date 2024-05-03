@@ -18,6 +18,7 @@ add_filter( 'my_apps_plugins', function( $apps ) {
       'url' => 'https://example.com/plugin-url',
   );
 } );
+```
 
 ## Parameters
 
@@ -29,7 +30,7 @@ add_filter( 'my_apps_plugins', function( $apps ) {
 
 ## Files
 
-- [/my-apps.php:117](https://github.com/akirk/my-apps/blob/main//my-apps.php#L117)
+- [/my-apps.php:118](https://github.com/akirk/my-apps/blob/main//my-apps.php#L118)
 ```php
 apply_filters( 'my_apps_plugins', array() )
 ```
