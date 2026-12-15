@@ -1,3 +1,5 @@
+# my-apps/get-what-can-i-do
+
 
 Returns the default My Apps What can I do? guide catalog for answering what users can do with WordPress.
 
@@ -14,19 +16,226 @@ Returns the default My Apps What can I do? guide catalog for answering what user
 ## Input Schema
 
 ```php
-array('type'=>'object','properties'=>array('slug'=>array('type'=>'string','description'=>__('Optional guide slug to return one guide.','my-apps'),),'query'=>array('type'=>'string','description'=>__('Optional search query matched against guide titles, descriptions, and steps.','my-apps'),),'limit'=>array('type'=>'integer','description'=>__('Optional maximum number of matching guides to return.','my-apps'),'minimum'=>1,),),'additionalProperties'=>false,)
+array(
+    'type' => 'object',
+    'properties' => array(
+        'slug' => array(
+            'type' => 'string',
+            'description' => __('Optional guide slug to return one guide.','my-apps'),
+        ),
+        'query' => array(
+            'type' => 'string',
+            'description' => __('Optional search query matched against guide titles, descriptions, and steps.','my-apps'),
+        ),
+        'limit' => array(
+            'type' => 'integer',
+            'description' => __('Optional maximum number of matching guides to return.','my-apps'),
+            'minimum' => 1,
+        ),
+    ),
+    'additionalProperties' => false,
+)
 ```
 
 ## Output Schema
 
 ```php
-self::recipes_output_schema()
+array(
+    'type' => 'object',
+    'required' => array(
+        'source',
+        'count',
+        'guides',
+    ),
+    'properties' => array(
+        'source' => array(
+            'type' => 'object',
+            'required' => array(
+                'url',
+                'default_only',
+                'custom_overrides_included',
+            ),
+            'properties' => array(
+                'url' => array(
+                    'type' => 'string',
+                    'description' => __('The default recipes.json URL used for this response.','my-apps'),
+                ),
+                'default_only' => array(
+                    'type' => 'boolean',
+                    'description' => __('Whether the response is limited to the default published guide catalog.','my-apps'),
+                ),
+                'custom_overrides_included' => array(
+                    'type' => 'boolean',
+                    'description' => __('Whether browser-local custom blueprints or alternate catalog source overrides are included.','my-apps'),
+                ),
+            ),
+            'additionalProperties' => false,
+        ),
+        'count' => array(
+            'type' => 'integer',
+            'description' => __('The number of guides returned.','my-apps'),
+        ),
+        'guides' => array(
+            'type' => 'object',
+            'description' => __('Default What can I do? guide entries keyed by guide slug.','my-apps'),
+            'additionalProperties' => array(
+                'type' => 'object',
+                'required' => array(
+                    'title',
+                    'steps',
+                ),
+                'properties' => array(
+                    'title' => array(
+                        'type' => 'string',
+                        'description' => __('The guide title.','my-apps'),
+                    ),
+                    'tagline' => array(
+                        'type' => 'string',
+                        'description' => __('A short guide summary.','my-apps'),
+                    ),
+                    'description' => array(
+                        'type' => 'string',
+                        'description' => __('The guide description.','my-apps'),
+                    ),
+                    'icon' => array(
+                        'type' => 'string',
+                        'description' => __('The guide icon.','my-apps'),
+                    ),
+                    'gradient' => array(
+                        'type' => 'string',
+                        'description' => __('The guide display gradient.','my-apps'),
+                    ),
+                    'learn_more' => array(
+                        'type' => 'string',
+                        'description' => __('A URL with more information about the guide.','my-apps'),
+                    ),
+                    'core_wordpress' => array(
+                        'type' => 'boolean',
+                        'description' => __('Whether the guide primarily uses core WordPress features.','my-apps'),
+                    ),
+                    'context' => array(
+                        'type' => 'string',
+                        'enum' => array(
+                            'self-hosted',
+                            'playground',
+                            'my-wordpress-net',
+                        ),
+                        'description' => __('The environment where the whole guide applies.','my-apps'),
+                    ),
+                    'steps' => array(
+                        'type' => 'array',
+                        'description' => __('Guide steps.','my-apps'),
+                        'items' => array(
+                            'type' => 'object',
+                            'required' => array(
+                                'type',
+                                'title',
+                            ),
+                            'properties' => array(
+                                'type' => array(
+                                    'type' => 'string',
+                                    'enum' => array(
+                                        'app',
+                                        'plugin',
+                                        'github',
+                                        'note',
+                                    ),
+                                    'description' => __('The guide step type.','my-apps'),
+                                ),
+                                'title' => array(
+                                    'type' => 'string',
+                                    'description' => __('The guide step title.','my-apps'),
+                                ),
+                                'description' => array(
+                                    'type' => 'string',
+                                    'description' => __('The guide step description.','my-apps'),
+                                ),
+                                'optional' => array(
+                                    'type' => 'boolean',
+                                    'description' => __('Whether the guide step is optional.','my-apps'),
+                                ),
+                                'context' => array(
+                                    'type' => 'string',
+                                    'enum' => array(
+                                        'self-hosted',
+                                        'playground',
+                                        'my-wordpress-net',
+                                    ),
+                                    'description' => __('The environment where the step applies.','my-apps'),
+                                ),
+                                'path' => array(
+                                    'type' => 'string',
+                                    'description' => __('The app blueprint path for app steps.','my-apps'),
+                                ),
+                                'slug' => array(
+                                    'type' => 'string',
+                                    'description' => __('The WordPress.org plugin slug for plugin steps.','my-apps'),
+                                ),
+                                'repo' => array(
+                                    'type' => 'string',
+                                    'description' => __('The GitHub repository for GitHub plugin steps.','my-apps'),
+                                ),
+                                'url' => array(
+                                    'type' => 'string',
+                                    'description' => __('A supporting URL for the step.','my-apps'),
+                                ),
+                                'url_label' => array(
+                                    'type' => 'string',
+                                    'description' => __('The label for the supporting URL.','my-apps'),
+                                ),
+                                'action' => array(
+                                    'type' => 'string',
+                                    'enum' => array(
+                                        'backup-site',
+                                    ),
+                                    'description' => __('An action the app can run for the step, such as downloading a site backup.','my-apps'),
+                                ),
+                                'action_label' => array(
+                                    'type' => 'string',
+                                    'description' => __('The label for the step action.','my-apps'),
+                                ),
+                            ),
+                            'additionalProperties' => false,
+                        ),
+                    ),
+                ),
+                'additionalProperties' => false,
+            ),
+        ),
+    ),
+    'additionalProperties' => false,
+)
 ```
 
 ## Metadata
 
 ```php
-array('annotations'=>array('instructions'=>__('Use this when the user asks what they can do with WordPress, asks for activity ideas, or asks for What can I do? guide steps. This returns only the default recipes.json catalog; it does not include browser-local custom blueprints or alternate App Store catalog sources.','my-apps'),'readonly'=>true,'destructive'=>false,'idempotent'=>true,),'show_in_rest'=>true,)
+array(
+    'annotations' => array(
+        'instructions' => __('Use this when the user asks what they can do with WordPress, asks for activity ideas, or asks for What can I do? guide steps. This returns only the default recipes.json catalog; it does not include browser-local custom blueprints or alternate App Store catalog sources.','my-apps'),
+        'readonly' => true,
+        'destructive' => false,
+        'idempotent' => true,
+    ),
+    'show_in_rest' => true,
+)
+```
+
+## Auto-generated Example
+
+```php
+$ability = wp_get_ability( 'my-apps/get-what-can-i-do' );
+
+if ( $ability ) {
+    $input = (object) array();
+    $result = $ability->execute( $input );
+
+    if ( is_wp_error( $result ) ) {
+        // Handle the error.
+    } else {
+        // Use the result.
+    }
+}
 ```
 
 ## Files

@@ -1,7 +1,25 @@
+# my-apps/get-widgets
+
 ## Ability
 
 - Namespace: `my-apps`
 - Name: `get-widgets`
+
+## Auto-generated Example
+
+```php
+$ability = wp_get_ability( 'my-apps/get-widgets' );
+
+if ( $ability ) {
+    $result = $ability->execute();
+
+    if ( is_wp_error( $result ) ) {
+        // Handle the error.
+    } else {
+        // Use the result.
+    }
+}
+```
 
 ## Files
 
