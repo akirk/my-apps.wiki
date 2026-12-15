@@ -7,7 +7,6 @@ The value is an array with the following keys:
 - icon_url: The URL to the icon.
 - url: The URL to the app.
 
-
 ## Example
 
 ```php
@@ -17,6 +16,7 @@ add_filter( 'my_apps_plugins', function( $apps ) {
       'icon_url' => 'https://example.com/icon.png',
       'url' => 'https://example.com/plugin-url',
   );
+  return $apps;
 } );
 ```
 
@@ -30,11 +30,16 @@ add_filter( 'my_apps_plugins', function( $apps ) {
 
 ## Files
 
-- [/my-apps.php:118](https://github.com/akirk/my-apps/blob/main//my-apps.php#L118)
+- [class-my-apps.php:6737](https://github.com/akirk/my-apps/blob/main/class-my-apps.php#L6737)
+```php
+apply_filters( 'my_apps_plugins', array() )
+```
+
+- [class-my-apps.php:6878](https://github.com/akirk/my-apps/blob/main/class-my-apps.php#L6878)
 ```php
 apply_filters( 'my_apps_plugins', array() )
 ```
 
 
 
-[Hooks](Hooks)
+[← All Hooks](Hooks)
