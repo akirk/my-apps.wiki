@@ -15,6 +15,17 @@ Updates the My Apps launcher background preference.
 
 ## Input Schema
 
+**Type:** object
+
+Additional fields are not allowed.
+
+| Field | Type | Required | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| background | string | Yes | A preset background slug, image attachment ID, remote image URL, or safe CSS color/gradient background. |  |
+
+<details>
+<summary>Schema definition</summary>
+
 ```php
 array(
     'type' => 'object',
@@ -31,7 +42,48 @@ array(
 )
 ```
 
+</details>
+
 ## Output Schema
+
+**Type:** object
+
+Additional fields are not allowed.
+
+| Field | Type | Required | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| background | object | Yes | Current launcher background state. |  |
+
+### background
+
+**Type:** object
+
+Current launcher background state.
+
+Additional fields are not allowed.
+
+| Field | Type | Required | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| slug | string | Yes | The selected launcher background slug. |  |
+| custom | string | No | Custom CSS background value, when the selected background is custom. |  |
+| image_url | string | No | The selected custom background image URL. |  |
+| attachment_id | integer | No | The selected custom background image attachment ID, when available. |  |
+| valid_slugs | array | Yes | Preset background slugs accepted by the launcher background setter. |  |
+
+### background.valid_slugs
+
+**Type:** array
+
+Preset background slugs accepted by the launcher background setter.
+
+### background.valid_slugs: List item
+
+**Type:** string
+
+Allowed values: self::PRESET_BACKGROUNDS
+
+<details>
+<summary>Schema definition</summary>
 
 ```php
 array(
@@ -80,7 +132,22 @@ array(
 )
 ```
 
+</details>
+
 ## Metadata
+
+**Instructions:** Use this when the user asks to change the My Apps launcher background. Pass one accepted background slug, an image attachment ID, a remote image URL, or a safe CSS color/gradient background.
+
+**Read-only:** No
+
+**Destructive:** No
+
+**Idempotent:** No
+
+**REST API availability:** Yes
+
+<details>
+<summary>Metadata definition</summary>
 
 ```php
 array(
@@ -93,6 +160,8 @@ array(
     'show_in_rest' => true,
 )
 ```
+
+</details>
 
 ## Auto-generated Example
 

@@ -15,6 +15,91 @@ Returns the full My Apps launcher state, including background, visible app order
 
 ## Output Schema
 
+**Type:** object
+
+Additional fields are not allowed.
+
+| Field | Type | Required | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| background | object | Yes | Current launcher background state. |  |
+| visible_ordered | array | Yes | Visible launcher app slugs in display order. |  |
+| apps | object | Yes | Apps available to the launcher, keyed by launcher app slug. |  |
+
+### background
+
+**Type:** object
+
+Current launcher background state.
+
+Additional fields are not allowed.
+
+| Field | Type | Required | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| slug | string | Yes | The selected launcher background slug. |  |
+| custom | string | No | Custom CSS background value, when the selected background is custom. |  |
+| image_url | string | No | The selected custom background image URL. |  |
+| attachment_id | integer | No | The selected custom background image attachment ID, when available. |  |
+| valid_slugs | array | Yes | Preset background slugs accepted by the launcher background setter. |  |
+
+### background.valid_slugs
+
+**Type:** array
+
+Preset background slugs accepted by the launcher background setter.
+
+### background.valid_slugs: List item
+
+**Type:** string
+
+Allowed values: self::PRESET_BACKGROUNDS
+
+### visible_ordered
+
+**Type:** array
+
+Visible launcher app slugs in display order.
+
+### visible_ordered: List item
+
+**Type:** string
+
+### apps
+
+**Type:** object
+
+Apps available to the launcher, keyed by launcher app slug.
+
+### apps: Additional field value
+
+**Type:** object
+
+Additional fields are not allowed.
+
+| Field | Type | Required | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| name | string | Yes | The launcher app display name. |  |
+| url | string | Yes | The launcher app URL. |  |
+| source | string | Yes | Whether the app comes from plugin registration or launcher customization. | Allowed values: ["registered","custom"] |
+| hidden | boolean | Yes | Whether the app is hidden from the launcher. |  |
+| deletable | boolean | Yes | Whether the app can be deleted from launcher customization. |  |
+| icon_customized | boolean | No | Whether the icon is customized by a launcher override. |  |
+| icon | object | No |  |  |
+
+### apps: Additional field value.icon
+
+**Type:** object
+
+Additional fields are not allowed.
+
+| Field | Type | Required | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| type | string | Yes | The app icon representation type. | Allowed values: ["icon_url","dashicon","emoji","gradient","letter"] |
+| value | string | Yes | The app icon value. |  |
+| background | string | No | The generated letter icon background. |  |
+
+<details>
+<summary>Schema definition</summary>
+
 ```php
 array(
     'type' => 'object',
@@ -145,7 +230,22 @@ array(
 )
 ```
 
+</details>
+
 ## Metadata
+
+**Instructions:** Use this before answering questions about the user\
+
+**Read-only:** Yes
+
+**Destructive:** No
+
+**Idempotent:** Yes
+
+**REST API availability:** Yes
+
+<details>
+<summary>Metadata definition</summary>
 
 ```php
 array(
@@ -158,6 +258,8 @@ array(
     'show_in_rest' => true,
 )
 ```
+
+</details>
 
 ## Auto-generated Example
 

@@ -15,6 +15,19 @@ Returns the default My Apps What can I do? guide catalog for answering what user
 
 ## Input Schema
 
+**Type:** object
+
+Additional fields are not allowed.
+
+| Field | Type | Required | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| slug | string | No | Optional guide slug to return one guide. |  |
+| query | string | No | Optional search query matched against guide titles, descriptions, and steps. |  |
+| limit | integer | No | Optional maximum number of matching guides to return. | Minimum: 1 |
+
+<details>
+<summary>Schema definition</summary>
+
 ```php
 array(
     'type' => 'object',
@@ -37,7 +50,85 @@ array(
 )
 ```
 
+</details>
+
 ## Output Schema
+
+**Type:** object
+
+Additional fields are not allowed.
+
+| Field | Type | Required | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| source | object | Yes |  |  |
+| count | integer | Yes | The number of guides returned. |  |
+| guides | object | Yes | Default What can I do? guide entries keyed by guide slug. |  |
+
+### source
+
+**Type:** object
+
+Additional fields are not allowed.
+
+| Field | Type | Required | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| url | string | Yes | The default recipes.json URL used for this response. |  |
+| default_only | boolean | Yes | Whether the response is limited to the default published guide catalog. |  |
+| custom_overrides_included | boolean | Yes | Whether browser-local custom blueprints or alternate catalog source overrides are included. |  |
+
+### guides
+
+**Type:** object
+
+Default What can I do? guide entries keyed by guide slug.
+
+### guides: Additional field value
+
+**Type:** object
+
+Additional fields are not allowed.
+
+| Field | Type | Required | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| title | string | Yes | The guide title. |  |
+| tagline | string | No | A short guide summary. |  |
+| description | string | No | The guide description. |  |
+| icon | string | No | The guide icon. |  |
+| gradient | string | No | The guide display gradient. |  |
+| learn_more | string | No | A URL with more information about the guide. |  |
+| core_wordpress | boolean | No | Whether the guide primarily uses core WordPress features. |  |
+| context | string | No | The environment where the whole guide applies. | Allowed values: ["self-hosted","playground","my-wordpress-net"] |
+| steps | array | Yes | Guide steps. |  |
+
+### guides: Additional field value.steps
+
+**Type:** array
+
+Guide steps.
+
+### guides: Additional field value.steps: List item
+
+**Type:** object
+
+Additional fields are not allowed.
+
+| Field | Type | Required | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| type | string | Yes | The guide step type. | Allowed values: ["app","plugin","github","note"] |
+| title | string | Yes | The guide step title. |  |
+| description | string | No | The guide step description. |  |
+| optional | boolean | No | Whether the guide step is optional. |  |
+| context | string | No | The environment where the step applies. | Allowed values: ["self-hosted","playground","my-wordpress-net"] |
+| path | string | No | The app blueprint path for app steps. |  |
+| slug | string | No | The WordPress.org plugin slug for plugin steps. |  |
+| repo | string | No | The GitHub repository for GitHub plugin steps. |  |
+| url | string | No | A supporting URL for the step. |  |
+| url_label | string | No | The label for the supporting URL. |  |
+| action | string | No | An action the app can run for the step, such as downloading a site backup. | Allowed values: ["backup-site"] |
+| action_label | string | No | The label for the step action. |  |
+
+<details>
+<summary>Schema definition</summary>
 
 ```php
 array(
@@ -207,7 +298,22 @@ array(
 )
 ```
 
+</details>
+
 ## Metadata
+
+**Instructions:** Use this when the user asks what they can do with WordPress, asks for activity ideas, or asks for What can I do? guide steps. This returns only the default recipes.json catalog; it does not include browser-local custom blueprints or alternate App Store catalog sources.
+
+**Read-only:** Yes
+
+**Destructive:** No
+
+**Idempotent:** Yes
+
+**REST API availability:** Yes
+
+<details>
+<summary>Metadata definition</summary>
 
 ```php
 array(
@@ -220,6 +326,8 @@ array(
     'show_in_rest' => true,
 )
 ```
+
+</details>
 
 ## Auto-generated Example
 

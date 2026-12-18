@@ -15,6 +15,22 @@ Find apps and curated plugins in the My Apps App Store, with installation links.
 
 ## Input Schema
 
+**Type:** object
+
+Additional fields are not allowed.
+
+| Field | Type | Required | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| query | string | No | Optional search query matched against app titles, descriptions, authors, categories, paths, plugin slugs, and GitHub repositories. By default, whitespace-separated terms use OR matching; set query_mode to all for AND matching or phrase for a literal phrase. Use keywords without Boolean operators. |  |
+| query_mode | string | No | Search matching mode: any matches at least one whitespace-separated term (OR), all requires every term (AND), and phrase matches the entire query literally. Matching is case-insensitive and uses substrings. | Allowed values: ["any","all","phrase"]; Default: any |
+| category | string | No | Optional App Store category to return, such as Apps, AI, Media, Productivity, Social, Utility, Custom, or Other Plugins. |  |
+| type | string | No | Optional entry type filter. Use app for blueprint apps, plugin for curated plugin recommendations, or all. | Allowed values: ["all","app","plugin"] |
+| include_plugins | boolean | No | Whether to include curated plugin recommendations. Defaults to the current My Apps simplified WordPress mode setting. |  |
+| limit | integer | No | Optional maximum number of matching App Store entries to return. | Minimum: 1 |
+
+<details>
+<summary>Schema definition</summary>
+
 ```php
 array(
     'type' => 'object',
@@ -60,7 +76,114 @@ array(
 )
 ```
 
+</details>
+
 ## Output Schema
+
+**Type:** object
+
+Additional fields are not allowed.
+
+| Field | Type | Required | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| source | object | Yes |  |  |
+| count | integer | Yes | The number of App Store entries returned. |  |
+| categories | array | Yes | Categories available in the returned App Store catalog. |  |
+| entries | object | Yes | App Store entries keyed by App Store path. |  |
+| warnings | array | No | Non-fatal catalog loading warnings. |  |
+
+### source
+
+**Type:** object
+
+Additional fields are not allowed.
+
+| Field | Type | Required | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| app_store_url | string | Yes | The My Apps App Store URL. |  |
+| apps_url | string | Yes | The default apps.json URL used for this response. |  |
+| plugins_url | string | Yes | The default plugins.json URL used for plugin recommendations. |  |
+| default_only | boolean | Yes | Whether the response is limited to the default published App Store catalog. |  |
+| custom_overrides_included | boolean | Yes | Whether browser-local custom blueprints are included. |  |
+| alternate_sources_included | boolean | Yes | Whether browser-local alternate App Store catalog sources are included. |  |
+| plugin_recommendations_included | boolean | Yes | Whether curated plugin recommendations are included in entries. |  |
+| plugin_recommendations_hidden_by_setting | boolean | Yes | Whether My Apps simplified WordPress mode currently hides plugin recommendations in the UI by default. |  |
+
+### categories
+
+**Type:** array
+
+Categories available in the returned App Store catalog.
+
+### categories: List item
+
+**Type:** string
+
+### entries
+
+**Type:** object
+
+App Store entries keyed by App Store path.
+
+### entries: Additional field value
+
+**Type:** object
+
+Additional fields are not allowed.
+
+| Field | Type | Required | Description | Constraints |
+| --- | --- | --- | --- | --- |
+| type | string | Yes | Whether this entry is a blueprint app or curated plugin recommendation. | Allowed values: ["app","plugin"] |
+| source | string | Yes | The catalog source for this entry. | Allowed values: ["app-store","wp.org","github","url"] |
+| path | string | Yes | The App Store path used for deep links. |  |
+| title | string | Yes | The App Store entry title. |  |
+| description | string | Yes | The App Store entry description. |  |
+| author | string | No | The App Store entry author. |  |
+| categories | array | Yes | The App Store entry categories. |  |
+| blueprint_url | string | No | The WordPress Playground blueprint URL for app entries. |  |
+| detail_url | string | Yes | The My Apps App Store detail URL. |  |
+| slug | string | No | The WordPress.org plugin slug for wp.org plugin entries. |  |
+| repo | string | No | The GitHub repository for GitHub plugin entries. |  |
+| ref | string | No | The Git ref for GitHub plugin entries. |  |
+| ref_type | string | No | The Git ref type for GitHub plugin entries. | Allowed values: ["branch","tag","commit"] |
+| source_url | string | No | The public source URL for app and plugin entries. |  |
+| install_url | string | No | Apps: site URL to confirm installation or open if installed. Plugins: source or plugin-information URL. |  |
+| landing_page | string | No | The suggested site-relative landing page after installation. |  |
+| launcher_url | string | No | The launcher URL used to detect or open an installed plugin-provided app. |  |
+| replaces | array | No | Plugin directory slugs of earlier names of this app. An installed plugin under one of them is offered this app as its update. |  |
+
+### entries: Additional field value.categories
+
+**Type:** array
+
+The App Store entry categories.
+
+### entries: Additional field value.categories: List item
+
+**Type:** string
+
+### entries: Additional field value.replaces
+
+**Type:** array
+
+Plugin directory slugs of earlier names of this app. An installed plugin under one of them is offered this app as its update.
+
+### entries: Additional field value.replaces: List item
+
+**Type:** string
+
+### warnings
+
+**Type:** array
+
+Non-fatal catalog loading warnings.
+
+### warnings: List item
+
+**Type:** string
+
+<details>
+<summary>Schema definition</summary>
 
 ```php
 array(
@@ -255,7 +378,22 @@ array(
 )
 ```
 
+</details>
+
 ## Metadata
+
+**Instructions:** For app installation requests, link or navigate to install_url; My Apps handles confirmation and opening. Do not claim installation completed. For plugins, use detail_url for installation. Default catalog only; excludes browser-local blueprints and alternate sources.
+
+**Read-only:** Yes
+
+**Destructive:** No
+
+**Idempotent:** Yes
+
+**REST API availability:** Yes
+
+<details>
+<summary>Metadata definition</summary>
 
 ```php
 array(
@@ -268,6 +406,8 @@ array(
     'show_in_rest' => true,
 )
 ```
+
+</details>
 
 ## Auto-generated Example
 
