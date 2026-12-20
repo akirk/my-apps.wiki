@@ -19,7 +19,7 @@ add_filter(
 
 ## Files
 
-- [class-launcher-widgets.php:33](https://github.com/akirk/my-apps/blob/main/class-launcher-widgets.php#L33)
+- [class-launcher-widgets.php:34](https://github.com/akirk/my-apps/blob/main/class-launcher-widgets.php#L34)
 ```php
 apply_filters( 'my_apps_widgets', array() )
 ```

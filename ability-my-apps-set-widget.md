@@ -23,7 +23,7 @@ if ( $ability ) {
 
 ## Files
 
-- [class-launcher-widgets.php:432](https://github.com/akirk/my-apps/blob/main/class-launcher-widgets.php#L432)
+- [class-launcher-widgets.php:530](https://github.com/akirk/my-apps/blob/main/class-launcher-widgets.php#L530)
 ```php
 wp_register_ability(
 			'my-apps/set-widget',
